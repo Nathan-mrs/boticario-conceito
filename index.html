@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oBoticário - Sua Essência você encontra aqui</title>
+<meta name="description" content="Conceito não oficial de redesign para um e-commerce de perfumaria, com animações controladas pela rolagem. Estudo de UI/UX para portfólio.">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307261f'/%3E%3Cpath d='M13 6h6v5h-6zM9 13h14v13H9z' fill='%23c9a46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/files/fraunces-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/web/hero-scroll-poster.jpg" media="(min-width:820px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/web/hero-scroll-mobile-poster.jpg" media="(max-width:819.98px)" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<nav class="nav dark" id="nav" aria-label="Principal">
+  <a href="#hero" class="brand" aria-label="oBoticário, voltar ao início">oBoticário</a>
+  <ul id="navLinks">
+    <li><a href="#vitrine">Vitrine</a></li>
+    <li><a href="#families">Perfumaria</a></li>
+    <li><a href="#kits">Presentes de Natal</a></li>
+    <li><a href="#finder">Achar presente</a></li>
+    <li><a href="#coupons">Cupons</a></li>
+    <li><a href="#benefits">Vantagens</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button type="button" aria-label="Buscar" data-demo><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button type="button" aria-label="Minha conta" data-demo><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.500-6 8-6s6.500 2 8 6"/></svg></button>
+    <button type="button" class="bag" id="bagBtn" aria-label="Sacola, 0 itens" data-demo><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagCount" aria-hidden="true">0</span></button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- 1. HERO: vídeo controlado pela rolagem -->
+<section class="scene" id="hero" aria-label="Destaque de Natal">
+  <div class="sticky">
+    <div class="hero-frame" id="heroFrame">
+      <div class="hero-media" id="heroMedia"><video id="heroVideo" muted playsinline preload="auto" tabindex="-1"
+        poster="assets/web/hero-scroll-poster.jpg"
+        data-poster="assets/web/hero-scroll-poster.jpg"
+        data-poster-mobile="assets/web/hero-scroll-mobile-poster.jpg"
+        data-src="assets/web/hero-scroll.mp4"
+        data-src-mobile="assets/web/hero-scroll-mobile.mp4"
+        aria-label="Frasco de perfume Malbec Gold girando sobre um fundo verde"></video></div>
+      <div class="hero-shade" id="heroShade"></div>
+    </div>
+    <div class="hero-copy" id="heroCopy">
+      <h1>Presentes que viram memória.</h1>
+      <p>Fragrâncias e kits de Natal escolhidos para cada pessoa da sua lista.</p>
+      <div class="cta-row">
+        <a class="btn cream" href="#vitrine">Entrar na vitrine</a>
+        <a class="text-link" href="#kits">Ver os kits</a>
+      </div>
+    </div>
+    <h2 class="hero-final" id="heroFinal"><span>Uma fragrância.</span> <span>Mil lembranças.</span></h2>
+  </div>
+</section>
+
+<!-- 2. VITRINE: parede de pedra com nichos que acendem (conteúdo em js/main.js) -->
+<section class="scene" id="vitrine" aria-labelledby="vitrineTitle">
+  <div class="sticky">
+    <h2 class="sr-only" id="vitrineTitle">Vitrine de fragrâncias</h2>
+    <div class="wall-cam" id="wallCam">
+      <div class="wall" id="wall">
+        <picture>
+          <source media="(max-aspect-ratio:85/100)" srcset="assets/web/vitrine-mobile.webp" width="1180" height="1960">
+          <img class="wall-img" src="assets/web/vitrine.webp" width="2600" height="1125" loading="lazy" alt="">
+        </picture>
+        <div class="niches" id="niches"></div>
+      </div>
+    </div>
+    <div class="wall-torch" id="wallTorch" aria-hidden="true"></div>
+    <div class="wall-night" id="wallNight" aria-hidden="true"></div>
+    <div class="wall-focus" aria-hidden="true"></div>
+    <canvas class="wall-dust" id="wallDust" aria-hidden="true"></canvas>
+    <p class="wall-hint" id="wallHint">Escolha um perfume e acenda a luz</p>
+
+    <div class="product-panel" id="panel" role="dialog" aria-labelledby="pName" aria-hidden="true" inert>
+      <div class="pp-body" id="pBody">
+        <h3 id="pName" tabindex="-1"></h3>
+        <p class="pp-kind" id="pKind"></p>
+        <p class="pp-desc" id="pDesc"></p>
+        <p class="pp-notes" id="pNotes"></p>
+        <div class="pp-buy"><b id="pPrice"></b><button type="button" class="btn cream" id="pAdd" data-add>Adicionar à sacola</button></div>
+      </div>
+      <div class="pp-nav">
+        <button type="button" id="pPrev" aria-label="Perfume anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="pNext" aria-label="Próximo perfume"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="pp-close" id="pClose">Voltar à parede</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FAMÍLIAS OLFATIVAS -->
+<section class="scene" id="families" aria-label="Famílias olfativas">
+  <div class="sticky" id="famSticky" data-fam="0">
+    <canvas class="fam-dust on" aria-hidden="true"></canvas>
+    <canvas class="fam-dust" aria-hidden="true"></canvas>
+    <canvas class="fam-dust" aria-hidden="true"></canvas>
+    <canvas class="fam-dust" aria-hidden="true"></canvas>
+    <div class="fam-texts">
+      <div class="fam on"><small>Família 01</small><h3>Floral</h3><p>Delicados, românticos e luminosos. Para quem gosta de leveza no dia a dia.</p><div class="notes"><span>Rosa</span><span>Peônia</span><span>Jasmim</span></div></div>
+      <div class="fam"><small>Família 02</small><h3>Amadeirado</h3><p>Intensos e marcantes. Presença que fica no ambiente depois que a pessoa sai.</p><div class="notes"><span>Carvalho</span><span>Vetiver</span><span>Cedro</span></div></div>
+      <div class="fam"><small>Família 03</small><h3>Cítrico</h3><p>Frescor imediato e energia. Perfeitos para o calor do fim de ano.</p><div class="notes"><span>Bergamota</span><span>Limão</span><span>Laranja</span></div></div>
+      <div class="fam"><small>Família 04</small><h3>Oriental</h3><p>Quentes, envolventes e sofisticados. Feitos para a noite.</p><div class="notes"><span>Baunilha</span><span>Âmbar</span><span>Especiarias</span></div></div>
+    </div>
+    <div class="fam-stage">
+      <div class="fam-media on"><div class="fam-glow"></div><img src="assets/web/frasco-glamour.webp" width="471" height="900" loading="lazy" alt="Frasco rosado de Glamour, de curvas acinturadas"></div>
+      <div class="fam-media"><div class="fam-glow"></div><img src="assets/web/frasco-coffee.webp" width="543" height="649" loading="lazy" alt="Frasco âmbar de Coffee Man com tampa larga bronze"></div>
+      <div class="fam-media"><div class="fam-glow"></div><img src="assets/web/frasco-acqua.webp" width="363" height="900" loading="lazy" alt="Frasco translúcido de Acqua Fresca com tampa de cristal"></div>
+      <div class="fam-media"><div class="fam-glow"></div><img src="assets/web/perfume.webp" width="281" height="755" loading="lazy" alt="Frasco preto e âmbar de Malbec Gold"></div>
+    </div>
+    <div class="fam-dots" id="famDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 4. KITS: rolagem horizontal (carrossel no celular) -->
+<section class="scene" id="kits" aria-labelledby="kitsTitle">
+  <div class="sticky">
+    <div class="kits-head">
+      <h2 id="kitsTitle">Kits de Natal.<br>Prontos pra presentear.</h2>
+      <p>Já vêm embalados. É só escolher, pagar e entregar.</p>
+    </div>
+    <div class="track-view" id="trackView"><div class="track" id="track"></div></div>
+    <div class="progress" aria-hidden="true"><i id="kitsBar"></i></div>
+  </div>
+</section>
+
+<!-- 5. LOCALIZADOR DE PRESENTE -->
+<section id="finder">
+  <div class="finder-wrap">
+    <div class="reveal">
+      <h2>Não sabe o que dar?<br>A gente acha pra você.</h2>
+      <p>Responda três perguntas e veja a sugestão na hora.</p>
+      <div class="q" id="qWho">Pra quem é?</div>
+      <div class="chips" id="who" role="group" aria-labelledby="qWho">
+        <button type="button" class="chip on" aria-pressed="true" data-v="mae">Mãe</button><button type="button" class="chip" aria-pressed="false" data-v="pai">Pai</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="par">Namorada(o)</button><button type="button" class="chip" aria-pressed="false" data-v="amigo">Amigo secreto</button>
+      </div>
+      <div class="q" id="qStyle">Qual o estilo?</div>
+      <div class="chips" id="style" role="group" aria-labelledby="qStyle">
+        <button type="button" class="chip on" aria-pressed="true" data-v="leve">Leve</button><button type="button" class="chip" aria-pressed="false" data-v="intenso">Intenso</button><button type="button" class="chip" aria-pressed="false" data-v="cuidado">Cuidados</button>
+      </div>
+      <label class="q" for="budget">Quanto quer gastar?</label>
+      <input type="range" id="budget" min="30" max="300" step="10" value="150" aria-valuetext="até R$ 150">
+      <div class="budget"><span>R$ 30</span><b id="budgetVal">até R$ 150</b><span>R$ 300</span></div>
+    </div>
+    <div class="result reveal" id="result" aria-live="polite">
+      <div class="res-art"><img class="product" src="assets/web/perfume.webp" width="281" height="755" loading="lazy" alt="Frasco de perfume ilustrando a sugestão de presente"></div>
+      <span class="tag">Sugestão pra você</span>
+      <h3 id="resName"></h3>
+      <p id="resDesc"></p>
+      <div class="price"><b id="resPrice"></b></div>
+      <button type="button" class="btn primary" id="resAdd" data-add>Adicionar à sacola</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CUPONS -->
+<section class="scene" id="coupons" aria-label="Cupons 12.12">
+  <div class="sticky">
+    <div class="big-date" id="bigDate">12.12</div>
+    <div class="coupon-row">
+      <div class="coupon" id="c1"><strong>12% OFF</strong><small>extra em todas as compras</small><div class="code">12DO12<button type="button" data-copy="12DO12" aria-label="Copiar cupom 12DO12">Copiar</button></div></div>
+      <div class="coupon" id="c2"><strong>R$ 50</strong><small>de desconto acima de R$ 299</small><div class="code">50AGORA<button type="button" data-copy="50AGORA" aria-label="Copiar cupom 50AGORA">Copiar</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VANTAGENS -->
+<section id="benefits">
+  <h2 class="reveal">Comprar aqui é simples.</h2>
+  <div class="grid">
+    <div class="tile reveal"><div class="big" id="count">9x</div><div><h3>Parcelamento</h3><p>Divida o presente em até 9 vezes no cartão.</p></div></div>
+    <div class="tile reveal"><div class="big"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.500 2 4 14h6.500L9.500 22 20 9.500h-7z"/></svg></div><div><h3>Entrega Rápida</h3><p>Receba em casa ou retire numa loja perto de você.</p></div></div>
+    <div class="tile reveal"><div class="big">%</div><div><h3>Cashback</h3><p>Parte do valor volta pra usar na próxima compra.</p></div></div>
+    <div class="tile reveal"><div class="big"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.500 10a8 8 0 1 1-.4 4"/></svg></div><div><h3>Troca fácil</h3><p>Não acertou? Troque sem complicação depois do Natal.</p></div></div>
+  </div>
+</section>
+
+<!-- 8. NATAL: caixa de presente em CSS 3D -->
+<section class="scene" id="natal" aria-labelledby="natalTitle">
+  <div class="sticky">
+    <div class="natal-glow"></div>
+    <div class="natal-head">
+      <div class="eyebrow">Natal 2026</div>
+      <h2 id="natalTitle">Abra uma memória nova.</h2>
+    </div>
+    <div class="gift-scene" role="img" aria-label="Caixa de presente verde com laço dourado que se abre e revela um frasco de perfume">
+      <div class="gift" id="gift">
+        <div class="face bottom"></div><div class="face back"></div><div class="face left"></div><div class="face right"></div>
+        <div class="gift-perfume"><img id="giftPerfume" src="assets/web/perfume.webp" width="281" height="755" loading="lazy" alt=""></div>
+        <div class="face front"></div>
+        <div class="lid" id="lid">
+          <div class="face l-under"></div><div class="face l-top"></div><div class="face l-back"></div><div class="face l-left"></div><div class="face l-right"></div><div class="face l-front"></div>
+          <div class="bow"><i></i><i></i><b></b></div>
+        </div>
+      </div>
+    </div>
+    <canvas class="natal-dust" id="natalDust" aria-hidden="true"></canvas>
+    <a class="btn gold" id="natalCta" href="#kits">Ver presentes de Natal</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div><div class="brand">oBoticário</div><p class="news-copy">Receba lançamentos e ofertas antes de todo mundo.</p><form class="news" id="news"><input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="off"><button type="submit" aria-label="Enviar e-mail (demonstração)">→</button></form></div>
+    <div><h3>Comprar</h3><ul><li>Perfumaria</li><li>Presentes</li><li>Maquiagem</li><li>Corpo e banho</li></ul></div>
+    <div><h3>Ajuda</h3><ul><li>Meus pedidos</li><li>Trocas</li><li>Atendimento</li></ul></div>
+    <div><h3>Marca</h3><ul><li>Sustentabilidade</li><li>Quero revender</li><li>Lojas</li></ul></div>
+  </div>
+  <div class="disclaimer"><strong>Conceito não oficial, estudo de UI/UX.</strong> Não é afiliado à marca. Produtos, preços, cupons e imagens são ilustrativos.</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
